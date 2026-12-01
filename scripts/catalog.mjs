@@ -201,7 +201,7 @@ dt{color:var(--mute)}dd{margin:0}
 figure{position:relative;margin:0;aspect-ratio:16/9;background:var(--well);overflow:hidden}
 figure img,figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 figure img{transition:scale .6s var(--ease)}.card:hover figure img{scale:1.03}
-figure video{opacity:0;transition:opacity .2s}.card:hover figure video.on,figure video.still{opacity:1}
+figure video{opacity:0;transition:opacity .2s}.card:hover figure video.on,figure video.still,figure video.touch{opacity:1}
 .marks{position:absolute;left:10px;top:10px;display:flex;gap:5px}
 .marks i{padding:2px 9px;border-radius:99px;background:rgba(40,52,78,.86);color:#fff;font-size:11px;font-style:normal;font-weight:600}
 .marks i.new{background:var(--accent-ink)}
@@ -326,6 +326,16 @@ document.querySelectorAll('.card').forEach((el) => {
   el.addEventListener('click', () => openRef(ref(el)));
   el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openRef(ref(el)); } });
 });
+// 터치 화면(휴대폰·태블릿)은 올리기가 없다. 화면 가운데에 온 카드 하나만 재생하고 벗어나면 멈춘다 (우리 fork 추가 · 2026-12-01)
+if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target.querySelector('video');
+    if (!v || v.classList.contains('still')) return;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add('on', 'touch')).catch(() => {}); }
+    else { v.pause(); v.classList.remove('on', 'touch'); }
+  }), { rootMargin: '-35% 0px -35% 0px' });
+  document.querySelectorAll('.card').forEach((el) => io.observe(el));
+}
 function openRef(r) {
   cur = r;
   const link = (href, text) => '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + text + ' ↗</a>';

@@ -79,3 +79,9 @@ videos/<id>/             영상 한 편 (git 에 넣지 않는다 · 고객 자�
 - Mac · `timeout` 명령이 없다.
 - Windows · 명령은 Git Bash(Bash 도구)로 돌린다. 여기서는 `echo ====` 와 `timeout` 이 그대로 된다.
 - Windows · PowerShell 5.1 에서는 `&&` 가 안 된다. `A; if ($?) { B }` 로 잇는다. PowerShell 의 `timeout` 은 초 단위 대기 명령이라 시간 제한으로 쓰지 않는다.
+
+## 우리 fork (Amian-lab)
+
+- 원본은 byungjunjang/motion-graphic-video 다. 원본 파일은 되도록 고치지 않고, 우리 것은 파일을 더하는 쪽으로 넣는다. 원본 파일을 고친 곳에는 "우리 fork 추가" 주석을 단다.
+- 우리 카탈로그는 Vercel 프로젝트 `amian-motion-catalog` 로 따로 배포한다(원본 프로젝트 `motion-reference-catalog` 에 올리지 않는다). 순서는 위 `## 카탈로그 배포` 와 같다 · `node scripts/catalog.mjs --site` → `vercel deploy catalog-site --prod --yes`. 처음 한 번은 `vercel link --project amian-motion-catalog` 로 새 프로젝트를 만든다.
+- 카탈로그 화면은 터치 기기에서 화면 가운데 카드의 영상을 자동 재생한다(`scripts/catalog.mjs`).
