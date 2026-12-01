@@ -311,7 +311,7 @@ ${body}
 <p class="need" id="dai" hidden><b>${AI}</b>이 스타일을 고르면 인물·사물·풍경 일러스트를 AI 이미지로 그린다. 디자인 시트와 장면 그림을 스토리보드에 붙여 그림체를 확인받는다.</p>
 <p class="meta" id="dlinks"></p>
 <label for="subject">무엇을 소개하나요? (필수)</label><textarea id="subject" placeholder="URL, 제품·서비스 이름, 설명. 예) https://… 의 신규 카드 혜택을 30초로"></textarea>
-<label>화면 크기 (우리 fork 추가 · 여러 개 골라도 된다)</label><div class="sizes"><label><input type="checkbox" name="size" value="wide" checked>가로 16:9 <small>유튜브·블로그</small></label><label><input type="checkbox" name="size" value="tall">세로 9:16 <small>쇼츠·릴스</small></label><label><input type="checkbox" name="size" value="square">정사각 1:1 <small>피드</small></label></div>
+<label>화면 크기 (여러 개 골라도 된다)</label><!-- 우리 fork 추가 --><div class="sizes"><label><input type="checkbox" name="size" value="wide" checked>가로 16:9 <small>유튜브·블로그</small></label><label><input type="checkbox" name="size" value="tall">세로 9:16 <small>쇼츠·릴스</small></label><label><input type="checkbox" name="size" value="square">정사각 1:1 <small>피드</small></label></div>
 <label for="memo">덧붙일 말 (선택)</label><textarea id="memo" placeholder="예) 색은 우리 브랜드 남색으로, 내레이션은 여성 목소리"></textarea>
 <button class="pill go" id="go" type="button" disabled>이 스타일로 만들기</button></div></div></dialog>
 <script>${CLIENT_JS}
