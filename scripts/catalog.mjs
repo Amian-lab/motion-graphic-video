@@ -245,6 +245,7 @@ dialog::backdrop{background:rgba(40,52,78,.5)}
 blockquote{margin:14px 0;padding:14px 16px;border-radius:6px;background:var(--bg);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .need{margin:0 0 12px;font-size:12.5px}.need b{margin-right:6px;padding:1px 9px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px}
 .info label{display:block;margin:16px 0 6px;font-size:13px;font-weight:600;color:var(--ink)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}.info .sizes label{display:flex;align-items:center;gap:7px;margin:0;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:600;cursor:pointer}.sizes small{font-weight:400;color:var(--text)}.sizes input{margin:0;accent-color:var(--accent-ink)}
 textarea{width:100%;min-height:72px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:var(--ink);resize:vertical}
 textarea:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
 .go{width:100%;margin-top:16px;padding:14px;font-size:15px}
@@ -310,6 +311,7 @@ ${body}
 <p class="need" id="dai" hidden><b>${AI}</b>이 스타일을 고르면 인물·사물·풍경 일러스트를 AI 이미지로 그린다. 디자인 시트와 장면 그림을 스토리보드에 붙여 그림체를 확인받는다.</p>
 <p class="meta" id="dlinks"></p>
 <label for="subject">무엇을 소개하나요? (필수)</label><textarea id="subject" placeholder="URL, 제품·서비스 이름, 설명. 예) https://… 의 신규 카드 혜택을 30초로"></textarea>
+<label>화면 크기 (우리 fork 추가 · 여러 개 골라도 된다)</label><div class="sizes"><label><input type="checkbox" name="size" value="wide" checked>가로 16:9 <small>유튜브·블로그</small></label><label><input type="checkbox" name="size" value="tall">세로 9:16 <small>쇼츠·릴스</small></label><label><input type="checkbox" name="size" value="square">정사각 1:1 <small>피드</small></label></div>
 <label for="memo">덧붙일 말 (선택)</label><textarea id="memo" placeholder="예) 색은 우리 브랜드 남색으로, 내레이션은 여성 목소리"></textarea>
 <button class="pill go" id="go" type="button" disabled>이 스타일로 만들기</button></div></div></dialog>
 <script>${CLIENT_JS}
@@ -352,8 +354,11 @@ function openRef(r) {
   $('dlinks').innerHTML = link(r.url, '원본 페이지') + (r.post ? ' · ' + link(r.post, '작성자 게시글') : '') + ' · <code>' + esc(r.id) + '</code>';
   dlg.showModal();
 }
-$('subject').addEventListener('input', () => { $('go').disabled = !$('subject').value.trim(); });
-$('go').addEventListener('click', () => send({ id: cur.id, no: cur.no, tone: cur.tone, note: cur.note, subject: $('subject').value.trim(), memo: $('memo').value.trim() }));
+const sizes = () => [...document.querySelectorAll('input[name=size]:checked')].map((i) => i.value);
+const ready = () => { $('go').disabled = !$('subject').value.trim() || !sizes().length; };
+$('subject').addEventListener('input', ready);
+document.querySelectorAll('input[name=size]').forEach((i) => i.addEventListener('change', ready));
+$('go').addEventListener('click', () => send({ id: cur.id, no: cur.no, tone: cur.tone, note: cur.note, subject: $('subject').value.trim(), sizes: sizes(), memo: $('memo').value.trim() }));
 $('close').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
 // 닫힌 뒤에 영상을 멈춘다. close 는 조금 늦게 온다. 그사이 다른 카드를 열었으면 그 카드의 영상을 지우지 않는다
