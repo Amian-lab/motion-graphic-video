@@ -85,3 +85,4 @@ videos/<id>/             영상 한 편 (git 에 넣지 않는다 · 고객 자�
 - 원본은 byungjunjang/motion-graphic-video 다. 원본 파일은 되도록 고치지 않고, 우리 것은 파일을 더하는 쪽으로 넣는다. 원본 파일을 고친 곳에는 "우리 fork 추가" 주석을 단다.
 - 우리 카탈로그는 Vercel 프로젝트 `amian-motion-catalog` 로 따로 배포한다(원본 프로젝트 `motion-reference-catalog` 에 올리지 않는다). 순서는 위 `## 카탈로그 배포` 와 같다 · `node scripts/catalog.mjs --site` → `vercel deploy catalog-site --prod --yes`. 처음 한 번은 `vercel link --project amian-motion-catalog` 로 새 프로젝트를 만든다.
 - 카탈로그 화면은 터치 기기에서 화면 가운데 카드의 영상을 자동 재생한다(`scripts/catalog.mjs`).
+- 판형 여러 개(가로·세로·정사각) · `scripts/formats.mjs` 와 `templates/starter-formats/`, 규칙은 `.claude/skills/motion-video/references/formats.md`. 화면 코드는 하나이고 `video.json` 의 `formats` 에 적은 크기마다 `renders/video-<판형>.mp4` 가 나온다.
